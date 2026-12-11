@@ -1,4 +1,5 @@
 leer_opcion = ()
+opcion = ()
 unidades_categoria = ()
 busqueda_precio = ()
 buscar_codigo = ()
@@ -26,6 +27,54 @@ Bodega = {
     'H005': [34990, 6],
     'H006': [79990, 4],
 }
+
+def leer_opcion():
+    while True:
+        try:
+            opcion = int(input(f"Ingrese una opcion: {opcion}"))
+            if 1< opcion <6: 
+                return opcion
+        except ValueError:
+                
+            print("Ingrese un valor correcto")
+
+def unidades_categoria(herramientas, bodega, categoria):
+    for herramientas in bodega:
+        if categoria == herramientas:
+            return True
+        return False
+
+def busqueda_precio(herramienta, bodega, p_min, p_max):
+    for herramienta in bodega:
+        if p_min or p_max == herramienta:
+            return True
+        return False
+
+def buscar_codigo(Diccionario, Codigo):
+    for Codigo in Diccionario:
+        if Bodega == Codigo:
+            return True
+        return False
+        
+def actualizar_precio(bodega, codigo, nuevo_precio):
+    for bodega in codigo:
+        if nuevo_precio == bodega:
+            return True
+        return False
+        
+
+def agregar_registro(codigo, nombre, categoria, subcategoria, marca, pais_origen, es_electrica, precio, unidades):
+    if buscar_codigo(precio, Bodega) or buscar_codigo(codigo, nombre):
+        return False
+    Bodega(categoria)=unidades, categoria (subcategoria) (marca, pais_origen, es_electrica)
+    return True
+
+def eliminar_herramienta(herramienta, bodega, diccionario, codigo):
+    if buscar_codigo(herramienta, bodega) and buscar_codigo(diccionario, codigo):
+        del bodega (codigo)
+        del herramienta (codigo)
+        return False     
+
 while True:
     print("=====MENU=====")
     print("1. Unidades por categoria")
@@ -35,43 +84,26 @@ while True:
     print("5. Eliminar herramienta")
     print("6. Salir")
 
-    def leer_opcion():
+    if opcion == 1:
+        categoria = input("categoria de la herramienta").strip()
+        unidades_disponibles = (Bodega, Herramientas)
+    elif opcion == 2:
         while True:
             try:
-                opcion = int(input(f"Ingrese una opcion: {opcion}"))
-                if 1< opcion <6: 
-                    return opcion
+                precio = int(input(f"Ingrese el rango de precio minimo: {precio}"))
+                precio = int(input(f"Ingrese el rango de precio maximo: {precio}"))
+                if Herramientas(categoria): 
+                    break
+                print("herramientas encontradas: ")
             except ValueError:
-                
-                print("Ingrese un valor correcto")
-
-    def unidades_categoria(herramientas, bodega, categoria):
-        for herramientas in bodega:
-            if categoria == herramientas:
-                return True
-            return False
-
-    def busqueda_precio(herramienta, bodega, p_min, p_max):
-        for herramienta in bodega:
-            if p_min or p_max == herramienta:
-                return True
-            return False
-
-    def buscar_codigo(Diccionario, Codigo):
-        for Codigo in Diccionario:
-            if Bodega == Codigo:
-                return True
-            return False
-        
-    def actualizar_precio(bodega, codigo, nuevo_precio):
-        for bodega in codigo:
-            if nuevo_precio == bodega:
-                return True
-            return False
-        print("Precio actualizado")
-
-
-                             
-
-
-    
+                print("Debe ingresar un valor correcto")
+    elif opcion == 3:
+        buscar_codigo = int(input(f"Ingrese el codigo de la herramienta: {buscar_codigo}"))
+    elif opcion == 4:
+        buscar_codigo = int(input(f"Ingresar codigo de Herramientas {buscar_codigo}"))
+    elif opcion == 5:
+        print("Eliminar herramienta")
+    elif opcion == 6:
+        print("programa finalizado")
+    else:
+        print("Ingrese una opcion valida")                    
